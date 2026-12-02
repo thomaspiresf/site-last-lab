@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { Grid3x3, Sparkles, ChevronRight, Camera, Clock, CheckCircle2, MessageSquareWarning } from "lucide-react";
 import InstagramHeader from "./components/InstagramHeader";
 import { getClientPortal } from "../lib/api";
+import MediaThumb from "./components/MediaThumb";
 
 const STATUS = {
   pending: { label: "Aguardando sua aprovação", cls: "bg-amber-100 text-amber-700", icon: Clock },
@@ -25,10 +26,8 @@ function CalendarCard({ calendar, client }) {
       className="group flex items-center gap-4 p-4 sm:p-5 bg-white rounded-2xl border border-zinc-200/80 hover:shadow-md hover:border-zinc-300 transition-all duration-300"
     >
       <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-zinc-100 shrink-0 flex items-center justify-center text-zinc-300">
-        {calendar.cover?.type === "video" ? (
-          <video src={calendar.cover.dataUrl} className="w-full h-full object-cover" muted />
-        ) : calendar.cover ? (
-          <img src={calendar.cover.dataUrl} alt="" className="w-full h-full object-cover" />
+        {calendar.cover ? (
+          <MediaThumb media={calendar.cover} className="w-full h-full object-cover" />
         ) : (
           <Camera size={22} />
         )}

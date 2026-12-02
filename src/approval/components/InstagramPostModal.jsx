@@ -54,7 +54,7 @@ export default function InstagramPostModal({ client, posts, index, onClose, onNa
         {/* Media */}
         <div className="relative bg-black flex items-center justify-center aspect-[4/5] sm:w-[55%] shrink-0">
           {current?.type === "video" ? (
-            <video src={current.dataUrl} className="w-full h-full object-contain" controls autoPlay muted loop />
+            <video src={current.dataUrl} poster={current.cover || undefined} className="w-full h-full object-contain" controls autoPlay muted loop />
           ) : (
             <img src={current?.dataUrl} alt="" className="w-full h-full object-contain" />
           )}

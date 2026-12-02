@@ -1,5 +1,6 @@
 import React from "react";
 import { Copy, PlayCircle } from "lucide-react";
+import MediaThumb from "./MediaThumb";
 
 export default function InstagramGrid({ posts, onSelect }) {
   if (posts.length === 0) {
@@ -16,11 +17,7 @@ export default function InstagramGrid({ posts, onSelect }) {
             onClick={() => onSelect(idx)}
             className="relative aspect-[4/5] bg-zinc-100 overflow-hidden group"
           >
-            {first?.type === "video" ? (
-              <video src={first.dataUrl} className="w-full h-full object-cover" muted />
-            ) : (
-              <img src={first?.dataUrl} alt="" className="w-full h-full object-cover" />
-            )}
+            <MediaThumb media={first} className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
             {post.media.length > 1 && (
               <Copy size={16} className="absolute top-2 right-2 text-white drop-shadow" fill="white" />

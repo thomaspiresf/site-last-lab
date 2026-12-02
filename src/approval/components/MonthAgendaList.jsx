@@ -3,6 +3,7 @@ import { Video } from "lucide-react";
 import { buildMonthWeeks } from "../../lib/dateGrid";
 import { tagColor } from "../../lib/tagColor";
 import { STORY_RING } from "../../lib/postFormat";
+import MediaThumb from "./MediaThumb";
 
 const WEEKDAYS_SHORT = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
 
@@ -50,11 +51,7 @@ export default function MonthAgendaList({ month, posts, onSelectPost }) {
                         className="flex items-start gap-2.5 w-full text-left group"
                       >
                         <div className={`relative w-10 h-10 sm:w-12 sm:h-12 rounded-md overflow-hidden bg-zinc-100 shrink-0 ${post.canal === "stories" ? STORY_RING : ""}`}>
-                          {isVideo ? (
-                            <video src={post.media[0].dataUrl} className="w-full h-full object-cover" muted />
-                          ) : (
-                            <img src={post.media?.[0]?.dataUrl} alt="" className="w-full h-full object-cover" />
-                          )}
+                          <MediaThumb media={post.media?.[0]} className="w-full h-full object-cover" />
                           {isVideo && <Video size={11} className="absolute bottom-0.5 right-0.5 text-white drop-shadow" />}
                         </div>
                         <div className="min-w-0 flex-1">
@@ -91,11 +88,7 @@ export default function MonthAgendaList({ month, posts, onSelectPost }) {
                 onClick={() => onSelectPost(post)}
                 className="w-16 h-16 rounded-lg overflow-hidden bg-zinc-100 border border-zinc-200 shrink-0"
               >
-                {post.media?.[0]?.type === "video" ? (
-                  <video src={post.media[0].dataUrl} className="w-full h-full object-cover" muted />
-                ) : (
-                  <img src={post.media?.[0]?.dataUrl} alt="" className="w-full h-full object-cover" />
-                )}
+                <MediaThumb media={post.media?.[0]} className="w-full h-full object-cover" />
               </button>
             ))}
           </div>

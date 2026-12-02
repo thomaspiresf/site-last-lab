@@ -169,6 +169,11 @@ export async function uploadPostMedia(file) {
   return { type: "image", dataUrl: url };
 }
 
+/** Capa de um vídeo do calendário: um frame capturado (JPEG) que vira media.cover. */
+export async function uploadPostCover(blob) {
+  return uploadToStorage(blob, "posts", "jpg", "image/jpeg");
+}
+
 /** Imagem de um entregável (logo, foto, template). PNG e SVG sobem como estão, para manter a transparência. */
 export async function uploadImagemDoc(file) {
   const ext = (file.name.split(".").pop() || "").toLowerCase();

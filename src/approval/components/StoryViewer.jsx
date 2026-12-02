@@ -80,6 +80,7 @@ export default function StoryViewer({ client, stories, index, onClose, onNavigat
               ref={videoRef}
               key={atual.dataUrl}
               src={atual.dataUrl}
+              poster={atual.cover || undefined}
               className="w-full h-full object-cover"
               autoPlay
               playsInline

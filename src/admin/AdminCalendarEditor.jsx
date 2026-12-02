@@ -21,12 +21,14 @@ import {
   Sparkles,
   Frame,
   Share2,
+  Image as ImageIcon,
 } from "lucide-react";
 import AdminLayout from "./AdminLayout";
 import CalendarDragGrid from "./components/CalendarDragGrid";
 import InstagramPostModal from "../approval/components/InstagramPostModal";
 import StoryViewer from "../approval/components/StoryViewer";
 import PublicarPost from "./components/PublicarPost";
+import VideoCoverPicker from "./components/VideoCoverPicker";
 import {
   getCalendar,
   getClient,
@@ -45,6 +47,7 @@ import {
 import { tagColor } from "../lib/tagColor";
 import { PILLARS } from "../lib/contentPillars";
 import { FORMAT_LABEL, getPostFormat, STORY_RING } from "../lib/postFormat";
+import MediaThumb from "../approval/components/MediaThumb";
 
 const VIEWS = [
   { id: "list", label: "Lista", icon: List },
@@ -91,6 +94,7 @@ function PostForm({ calendarId, month, post, onSaved, onCancel }) {
   const ehStories = canal === "stories";
   const [puxando, setPuxando] = useState(false);
   const [erroFigma, setErroFigma] = useState("");
+  const [capaIdx, setCapaIdx] = useState(null); // índice do vídeo com o seletor de frame aberto
 
   // Troca as mídias pelas pranchetas da seção do Figma (na ordem da seção).
   const handlePuxarFigma = async () => {
@@ -225,10 +229,17 @@ function PostForm({ calendarId, month, post, onSaved, onCancel }) {
                   mediaList.length > 1 ? "cursor-grab active:cursor-grabbing" : ""
                 } ${draggingMediaIdx === idx ? "opacity-30" : ""}`}
               >
-                {m.type === "video" ? (
-                  <video src={m.dataUrl} className="w-full h-full object-cover pointer-events-none" muted />
-                ) : (
-                  <img src={m.dataUrl} alt="" className="w-full h-full object-cover pointer-events-none" />
+                <MediaThumb media={m} className="w-full h-full object-cover pointer-events-none" />
+                {m.type === "video" && (
+                  <button
+                    type="button"
+                    onClick={() => setCapaIdx(idx)}
+                    title="Escolher o frame que aparece como capa no calendário"
+                    className="absolute bottom-0.5 inset-x-0.5 inline-flex items-center justify-center gap-0.5 whitespace-nowrap bg-black/70 hover:bg-black text-white text-[9px] font-bold py-0.5 rounded"
+                  >
+                    <ImageIcon size={9} className="shrink-0" />
+                    {m.cover ? "Trocar capa" : "Escolher capa"}
+                  </button>
                 )}
                 {idx === 0 && !ehStories && (
                   <span className="absolute top-0.5 left-0.5 bg-black/70 text-white text-[9px] font-bold px-1.5 py-0.5 rounded pointer-events-none">
@@ -242,7 +253,7 @@ function PostForm({ calendarId, month, post, onSaved, onCancel }) {
                 >
                   <X size={10} />
                 </button>
-                {mediaList.length > 1 && (
+                {mediaList.length > 1 && m.type !== "video" && (
                   <span className="absolute bottom-0.5 inset-x-0 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                     <GripVertical size={12} />
                   </span>
@@ -250,6 +261,13 @@ function PostForm({ calendarId, month, post, onSaved, onCancel }) {
               </div>
             ))}
           </div>
+        )}
+        {capaIdx !== null && mediaList[capaIdx]?.type === "video" && (
+          <VideoCoverPicker
+            media={mediaList[capaIdx]}
+            onChange={(novo) => setMediaList((prev) => prev.map((m, i) => (i === capaIdx ? novo : m)))}
+            onClose={() => setCapaIdx(null)}
+          />
         )}
         <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] border border-dashed border-zinc-300 text-sm font-medium text-zinc-600 hover:border-zinc-400 hover:text-black cursor-pointer transition-colors">
           {uploading ? <Loader2 size={16} className="animate-spin" /> : <Images size={16} />}
@@ -667,12 +685,8 @@ export default function AdminCalendarEditor() {
               <span className="text-zinc-300 hover:text-zinc-500 cursor-grab active:cursor-grabbing shrink-0 touch-none">
                 <GripVertical size={16} />
               </span>
-              <div className={`w-16 h-16 rounded-lg overflow-hidden bg-zinc-100 shrink-0 relative ${post.canal === "stories" ? STORY_RING : ""}`}>
-                {post.media[0]?.type === "video" ? (
-                  <video src={post.media[0].dataUrl} className="w-full h-full object-cover pointer-events-none" muted />
-                ) : (
-                  <img src={post.media[0]?.dataUrl} alt="" className="w-full h-full object-cover pointer-events-none" />
-                )}
+              <div className={`w-16 h-20 rounded-lg overflow-hidden bg-zinc-100 shrink-0 relative ${post.canal === "stories" ? STORY_RING : ""}`}>
+                <MediaThumb media={post.media[0]} className="w-full h-full object-cover pointer-events-none" />
                 {post.media.length > 1 && (
                   <span className="absolute top-1 right-1 bg-black/70 text-white text-[10px] font-bold px-1.5 py-0.5 rounded pointer-events-none">
                     {post.media.length}

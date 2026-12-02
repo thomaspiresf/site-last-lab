@@ -1,4 +1,5 @@
 import React from "react";
+import MediaThumb from "./MediaThumb";
 
 function dia(date) {
   if (!date) return "Sem data";
@@ -17,11 +18,7 @@ export default function StoriesTray({ stories, onSelect }) {
           <button key={story.id} onClick={() => onSelect(idx)} className="flex flex-col items-center gap-1.5 shrink-0 group">
             <span className="p-[3px] rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600">
               <span className="block w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-zinc-100 border-[3px] border-white">
-                {capa?.type === "video" ? (
-                  <video src={capa.dataUrl} className="w-full h-full object-cover" muted />
-                ) : capa ? (
-                  <img src={capa.dataUrl} alt="" className="w-full h-full object-cover" />
-                ) : null}
+                <MediaThumb media={capa} className="w-full h-full object-cover" />
               </span>
             </span>
             <span className="text-xs text-zinc-700 group-hover:text-black">{dia(story.scheduledDate)}</span>

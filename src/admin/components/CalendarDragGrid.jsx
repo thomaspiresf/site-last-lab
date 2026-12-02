@@ -4,17 +4,11 @@ import { buildMonthWeeks } from "../../lib/dateGrid";
 import { tagColor } from "../../lib/tagColor";
 import { FORMAT_LABEL, getPostFormat, STORY_RING } from "../../lib/postFormat";
 import { PILLARS } from "../../lib/contentPillars";
+import MediaThumb from "../../approval/components/MediaThumb";
 
 const WEEKDAYS = ["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"];
 
-function Thumb({ media, className }) {
-  if (!media) return null;
-  return media.type === "video" ? (
-    <video src={media.dataUrl} className={className} muted />
-  ) : (
-    <img src={media.dataUrl} alt="" className={className} />
-  );
-}
+const Thumb = MediaThumb;
 
 function PillarLegend() {
   return (
@@ -55,7 +49,7 @@ export default function CalendarDragGrid({ month, posts, onMove, onEdit }) {
   };
 
   const dragCardCls = (postId) =>
-    `relative w-full aspect-square rounded-md overflow-hidden bg-zinc-100 cursor-grab active:cursor-grabbing transition-opacity ${
+    `relative w-full aspect-[4/5] rounded-md overflow-hidden bg-zinc-100 cursor-grab active:cursor-grabbing transition-opacity ${
       draggingId === postId ? "opacity-30" : ""
     }`;
 

@@ -4,17 +4,11 @@ import { buildMonthWeeks } from "../../lib/dateGrid";
 import { tagColor } from "../../lib/tagColor";
 import { STORY_RING } from "../../lib/postFormat";
 import { PILLARS } from "../../lib/contentPillars";
+import MediaThumb from "./MediaThumb";
 
 const WEEKDAYS = ["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"];
 
-function Thumb({ media, className }) {
-  if (!media) return null;
-  return media.type === "video" ? (
-    <video src={media.dataUrl} className={className} muted />
-  ) : (
-    <img src={media.dataUrl} alt="" className={className} />
-  );
-}
+const Thumb = MediaThumb;
 
 function PillarLegend() {
   return (
